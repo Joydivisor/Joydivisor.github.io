@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080c13">
+  <meta name="theme-color" content="#060b1b">
   <meta name="description" content="Open-source projects by Joydivisor, including Europa Chronica, an interactive historical atlas, and Folio, a local-first reading workspace.">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
@@ -12,18 +12,20 @@
   <meta property="og:title" content="Joydivisor — Open-source projects">
   <meta property="og:description" content="Explore an interactive atlas of European history and a local-first workspace for reading and annotating papers.">
   <meta property="og:url" content="https://joydivisor.github.io/">
-  <meta property="og:image" content="https://joydivisor.github.io/assets/share.jpg">
+  <meta property="og:image" content="https://joydivisor.github.io/assets/share.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Joydivisor portfolio with a blue ASCII rendering of the Lorenz attractor">
+  <meta property="og:image:alt" content="Joydivisor portfolio with a luminous blue and gold ASCII field">
   <meta name="twitter:card" content="summary_large_image">
   <title>Joydivisor — Open-source projects</title>
   <link rel="canonical" href="https://joydivisor.github.io/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/ibm-plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/geist-pixel-grid.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
   <script>document.documentElement.classList.add('m-enter')</script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" type="module"></script>
   <script type="module" src="assets/moments/moments.js"></script>
 </head>
 <body>
@@ -43,7 +45,7 @@
       </symbol>
       <filter id="glass-refraction" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency=".011 .026" numOctaves="1" seed="8" result="surface"/>
-        <feDisplacementMap in="SourceGraphic" in2="surface" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+        <feDisplacementMap in="SourceGraphic" in2="surface" scale="5" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
     </defs>
   </svg>
@@ -52,12 +54,13 @@
     <div class="wrap header-inner">
       <a class="skip-link" href="#top">Skip to content</a>
       <a class="brand" href="./" aria-label="Joydivisor home">
-        <img src="assets/favicon.svg" width="32" height="32" alt="">
+        <img src="assets/favicon.svg?v=2" width="32" height="32" alt="">
         <span>Joydivisor</span>
       </a>
-      <nav class="glass site-nav" aria-label="Main navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="glass nav-home" href="#top">Home</a>
+        <a class="glass" href="#work">Work</a>
+        <a class="glass" href="#about">About</a>
       </nav>
       <a class="glass github-nav" href="https://github.com/Joydivisor" aria-label="Joydivisor on GitHub">
         <svg class="icon" aria-hidden="true"><use href="#github-mark"/></svg>
@@ -69,28 +72,36 @@
 
   <main id="top" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title" data-enter>
+      <canvas id="lorenz" class="field-canvas" aria-hidden="true" data-visual></canvas>
       <div class="wrap hero-inner">
         <div class="hero-text">
-          <h1 id="hero-title">Open-source<br><span>projects.</span></h1>
-          <p class="hero-lead">An atlas that traces European history from 500 BCE to 2024, and a local-first workspace for reading and annotating papers.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">View projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+          <div class="hero-copy">
+            <h1 id="hero-title">Open-source<br><span>projects.</span></h1>
+            <p class="hero-lead">I build interactive maps and tools for reading and annotating papers.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work">View projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="hero-visual" data-visual>
-        <div class="field-grid" aria-hidden="true"></div>
-        <img class="field-still" src="assets/lorenz-still.webp" width="690" height="657" alt="" aria-hidden="true" fetchpriority="high">
-        <canvas id="lorenz" class="field-canvas" aria-hidden="true"></canvas>
-        <div class="field-controls">
-          <a class="field-link" href="https://github.com/Joydivisor/lorenz-ml-project">
-            Lorenz attractor <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
-          </a>
-          <button id="motion-toggle" class="glass motion-toggle" type="button" aria-controls="lorenz" aria-label="Pause ASCII animation" hidden>
-            <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
-            <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z"/></svg>
-            <span class="motion-label">Pause</span>
-          </button>
+          <aside class="hero-index" aria-label="Featured projects">
+            <a href="#europa">
+              <span class="index-name">Europa Chronica <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></span>
+              <span class="index-detail">Historical atlas<br>500 BCE to 2024</span>
+            </a>
+            <a href="#folio">
+              <span class="index-name">Folio <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></span>
+              <span class="index-detail">Reading workspace</span>
+            </a>
+          </aside>
+          <div class="field-controls">
+            <a class="field-link" href="https://github.com/Joydivisor/lorenz-ml-project">
+              Lorenz study <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
+            </a>
+            <button id="motion-toggle" class="glass motion-toggle" type="button" aria-controls="lorenz" aria-label="Pause ASCII animation" hidden>
+              <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
+              <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z"/></svg>
+              <span class="motion-label">Pause</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -99,7 +110,7 @@
       <div class="wrap">
         <h2 id="work-title">Selected work</h2>
         <div class="project-list grid">
-          <article class="card project" aria-labelledby="atlas-title">
+          <article id="europa" class="card project" aria-labelledby="atlas-title">
             <div class="project-copy">
               <p class="project-kind">Interactive historical atlas</p>
               <h3 id="atlas-title">Europa Chronica</h3>
