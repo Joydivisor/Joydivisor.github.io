@@ -1,9 +1,10 @@
-# 第三方材料
+# Third-party notices
 
-- **Cormorant Garamond**：Copyright 2015 the Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant)，[SIL Open Font License 1.1](assets/FONT-LICENSE.txt)。
-- **Cinzel**：Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)，[SIL Open Font License 1.1](assets/CINZEL-LICENSE.txt)。
-- **欧陆纪年地图预览** `assets/europa-map.png`：由 [Europa Chronica](https://github.com/Joydivisor/europa-chronica) 的公元 1200 年英文地图渲染而成。历史疆域为 Cliopatria v0.2.1 欧洲裁切与简化衍生数据：Bennett, J. S., Mutch, E., Tollefson, A., et al. (2025), *Scientific Data* 12, 247, https://doi.org/10.1038/s41597-025-04516-9，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。自然地理使用公共领域 Natural Earth；地形使用 Terrain Tiles / Mapzen，ETOPO1: DOC/NOAA/NESDIS/NCEI，GMTED2010 data courtesy of the U.S. Geological Survey。原始来源、修改说明与许可见 [项目第三方材料说明](https://github.com/Joydivisor/europa-chronica/blob/main/THIRD_PARTY_NOTICES.md)。
+- **Space Grotesk** is copyright 2020 The Space Grotesk Project Authors and licensed under the [SIL Open Font License 1.1](assets/SPACE-GROTESK-OFL.txt). [Upstream source](https://github.com/floriankarsten/space-grotesk).
+- **IBM Plex Mono** is copyright IBM Corp. and licensed under the [SIL Open Font License 1.1](assets/IBM-PLEX-OFL.txt). [Upstream source](https://github.com/IBM/plex).
+- **Taste Skill** provides the word-highlight module. The files in `assets/moments/` are copyright 2026 Leonxlnx and distributed under the [MIT License](assets/moments/LICENSE.txt). [Upstream source](https://github.com/Leonxlnx/taste-skill).
+- **Europa Chronica preview** was rendered with [Europa Chronica](https://github.com/Joydivisor/europa-chronica) and shows the English map for 1200 CE. Historical borders are cropped and simplified from Cliopatria v0.2.1 (Bennett, J. S., Mutch, E., Tollefson, A., et al. (2025), *Scientific Data* 12, 247, [doi:10.1038/s41597-025-04516-9](https://doi.org/10.1038/s41597-025-04516-9)) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geography uses public-domain Natural Earth data. Terrain uses Terrain Tiles / Mapzen, ETOPO1 (DOC/NOAA/NESDIS/NCEI), and GMTED2010 (courtesy of the U.S. Geological Survey). See the [atlas notices](https://github.com/Joydivisor/europa-chronica/blob/main/THIRD_PARTY_NOTICES.md).
+- **Folio preview** shows the [Folio](https://github.com/Joydivisor/Folio) application. See the [Folio notices](https://github.com/Joydivisor/Folio/blob/main/THIRD_PARTY_NOTICES.md) for the application’s third-party components.
+- The **GitHub mark** identifies the link to GitHub. [GitHub logos and usage](https://github.com/logos).
 
-- **Folio 界面预览** `assets/folio-workspace.png`：复用 [Folio 官网](https://getfolio.pages.dev/) 的示例工作区截图，展示示例文献与旋转、置换的交互解释。Folio 原创代码采用 GPL-3.0-only；应用中第三方组件的许可见 [Folio 第三方声明](https://github.com/Joydivisor/Folio/blob/main/THIRD_PARTY_NOTICES.md)。
-
-原创页面、程序与文档采用 [GPL-3.0-only](LICENSE)。以上材料保留各自原有许可。
+The site’s original code, pages, and documentation are licensed under [GPL-3.0-only](LICENSE). The materials above retain their respective licenses.

@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#59664e"/><text x="31" y="46" text-anchor="middle" fill="#faf6e8" font-family="Georgia,serif" font-size="47">J</text><circle cx="46" cy="43" r="2" fill="#c6ae77"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="plate" x2=".34" y2="1">
+      <stop stop-color="#233e58"/>
+      <stop offset="1" stop-color="#0c1523"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="url(#plate)" stroke="#6a91b7"/>
+  <path d="M16 14h15l-5 17c-1 3.3-3.2 4.8-6.4 4.8h-4" fill="none" stroke="#d2eeff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="33.5" cy="34.5" r="2" fill="#8bd6ff"/>
+</svg>
