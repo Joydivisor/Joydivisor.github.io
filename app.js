@@ -1,11 +1,26 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { createField } from './assets/lorenz-field.js';
+import { createField } from './assets/lorenz-field.js?v=3';
 
 const canvas = document.querySelector('#lorenz');
 const frame = canvas.closest('.hero');
 const toggle = document.querySelector('#motion-toggle');
 const label = toggle.querySelector('.motion-label');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+
+const sectionLinks = document.querySelectorAll('.site-nav a');
+
+function updateNavigation() {
+  const anchor = document.getElementById(location.hash.slice(1));
+  const section = anchor?.closest('section[id], footer[id]')?.id;
+  const current = '#' + (section === 'other-videos' ? 'videos' : section ?? 'top');
+  for (const link of sectionLinks) {
+    if (link.hash === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', updateNavigation);
+updateNavigation();
 
 async function mountField() {
   await document.fonts.load('30px "IBM Plex Mono"');

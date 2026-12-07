@@ -4,7 +4,7 @@
 
 - [Europa Chronica](https://joydivisor.github.io/europa-chronica/?lang=en) is an interactive atlas of European history from 500 BCE to 2024. [Source code](https://github.com/Joydivisor/europa-chronica).
 - [Folio](https://getfolio.pages.dev/?lang=en) is a local-first workspace for reading, annotating, and exploring papers. [Source code](https://github.com/Joydivisor/Folio).
-- The homepage samples a numerical solution of the Lorenz system inside a flowing ASCII light field. [Related research project](https://github.com/Joydivisor/lorenz-ml-project).
+- The homepage features a flowing ASCII light field. Videos are grouped into Math visualizations and Other videos and play through the official Bilibili player.
 
 ## Local preview
 

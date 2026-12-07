@@ -42,16 +42,16 @@ float cloud(vec2 p, vec2 center, vec2 radius, float angle) {
 vec2 flow(vec2 uv) {
   float portrait = 1.0 - smoothstep(590.0, 890.0, viewSize.x);
   vec2 p = mix(uv, uv * vec2(.88, 1.46) + vec2(-.09, -.385), portrait);
-  float t = time * .132;
+  float t = time * .214;
   vec2 ripples = vec2(noise(p * 3.25 + vec2(2.13 + t, 5.8)),
                       noise(p * 3.05 + vec2(8.6, 4.34 - t))) - .5;
   p += ripples * vec2(.137, .16);
-  p += vec2(.026 * sin(p.y * 8.1 - t * 1.4), .021 * sin(p.x * 9.4 + t * 1.8));
+  p += vec2(.038 * sin(p.y * 8.1 - t * 2.0), .029 * sin(p.x * 9.4 + t * 2.1));
   return p;
 }
 
 vec3 channels(vec2 p) {
-  float crown = cloud(p, vec2(.491, .373), vec2(.162, .104), -.58);
+  float crown = cloud(p, vec2(.502, .353), vec2(.180, .122), -.58);
   float tail = cloud(p, vec2(.380, .889), vec2(.082, .270), .34);
   float fold = cloud(p, vec2(.620, .748), vec2(.113, .335), -.21);
   return vec3(crown, tail, fold);
@@ -76,8 +76,8 @@ void main() {
   color += vec3(.166, .244, .251) * rising * cloudGrain;
   color *= 1.0 - .92 * max(pow(fold, .72), crownShadow);
 
-  float amber = cloud(p, vec2(.529, .301), vec2(.133, .069), -.53);
-  float lime = cloud(p, vec2(.491, .384), vec2(.110, .067), -.48);
+  float amber = cloud(p, vec2(.533, .290), vec2(.142, .074), -.53);
+  float lime = cloud(p, vec2(.500, .367), vec2(.119, .076), -.48);
   float coldBend = cloud(p, vec2(.581, .437), vec2(.099, .090), -.25);
   float edgeLight = cloud(p, vec2(.394, .828), vec2(.067, .191), .39);
   color += vec3(.42, .184, .105) * amber * cloudGrain;
@@ -94,12 +94,14 @@ void main() {
   color += vec3(.45, .58, .72) * spark * .72;
   color += (grit - .5) * (.014 + .05 * particulate);
 
-  vec2 cellSize = vec2(13.8, 17.0) * clamp(viewSize.x / 1150.0, .72, 1.12);
-  vec2 cellCoord = uv * viewSize / cellSize;
+  vec2 cellSize = vec2(17.6, 21.0) * clamp(viewSize.x / 1130.0, .72, 1.12);
+  // Move the character grid along the ribbon, then sample the glow at each moving cell.
+  vec2 drift = time * vec2(-.76, .49);
+  vec2 cellCoord = uv * viewSize / cellSize + drift;
   vec2 cell = floor(cellCoord);
-  vec2 samplePoint = flow((cell + .5) * cellSize / viewSize);
+  vec2 samplePoint = flow((cell + .5 - drift) * cellSize / viewSize);
   vec3 sampleLobes = channels(samplePoint);
-  float upperInk = pow(sampleLobes.x, 1.54);
+  float upperInk = pow(sampleLobes.x, 1.40);
   float lowerInk = pow(sampleLobes.y, 1.94) * smoothstep(.52, .86, samplePoint.y);
 
   // Sample the computed Lorenz density inside the bright folds.
@@ -107,13 +109,15 @@ void main() {
   vec2 lowerTrace = (samplePoint - vec2(.280, .658)) * vec2(5.1, 2.9);
   float orbit = texture2D(trace, mix(lowerTrace, upperTrace, step(lowerInk, upperInk))).r;
   float seed = hash(cell + vec2(41, 73));
-  float pulse = .85 + .15 * sin(time * 1.23 + samplePoint.x * 21.0 - samplePoint.y * 12.0);
-  float ink = max(upperInk, lowerInk) * (.57 + .43 * orbit) * pulse;
+  float wave = .5 + .5 * sin(dot(samplePoint, vec2(-17.0, 13.0)) + time * 2.65);
+  float pulse = .78 + .28 * wave;
+  float ink = max(upperInk, lowerInk) * (.66 + .34 * orbit) * pulse;
   float tile = clamp(floor(ink * 10.5 + seed * 3.25 - .50), 0.0, ${GLYPHS.length - 1}.0);
   vec2 glyphUV = fract(cellCoord);
   float glyph = texture2D(alphabet, vec2((tile + glyphUV.x) / ${GLYPHS.length}.0, glyphUV.y)).a;
-  float amount = smoothstep(.062, .61, ink) * (.66 + seed * .30);
-  vec3 traceInk = mix(vec3(.735, .888, .994), vec3(.997, .963, .733), smoothstep(.02, .91, upperInk));
+  float amount = smoothstep(.083, .60, ink) * (.81 + seed * .18);
+  vec3 traceInk = mix(vec3(.822, .950, 1.0), vec3(1.0, .982, .832), smoothstep(.07, .90, upperInk));
+  color += traceInk * amount * wave * .073;
   color = mix(color, traceInk, glyph * amount);
 
   float edge = cloud(uv, vec2(.49, .50), vec2(.71, .93), 0.0);
