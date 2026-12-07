@@ -618,9 +618,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .video-close:focus-visible { outline-offset: 1px; }
 
 .video-feature {
-  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   grid-template-rows: auto;
-  gap: clamp(20px, 4vw, 55px);
+  gap: clamp(20px, 2.7vw, 38px);
 }
 
 .video-feature .video-copy { align-self: center; padding-inline: 0 18px; }
@@ -708,8 +708,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero-lead { margin-top: 14px; max-width: 27ch; }
   .hero-actions { margin-top: 20px; }
   .video-list, .video-feature { grid-template-columns: minmax(0, 1fr); }
+  .video-section-other { min-height: auto; }
   .video-feature { gap: 10px; }
   .video-feature .video-copy { padding: 10px 10px 1px; }
+  .video-copy h3, .video-feature .video-copy h3 { font-size: 28px; }
 
   .hero::before {
     background:
@@ -723,7 +725,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 490px) {
   .header-inner { grid-template-columns: auto 1fr auto; gap: 8px; }
   .site-nav { justify-self: center; gap: 4px; }
-  .site-nav a { min-height: 44px; padding-inline: 8px; font-size: 12px; }
+  .site-nav a { min-width: 44px; min-height: 44px; padding-inline: 8px; font-size: 12px; }
   .site-nav .nav-home { display: none; }
   .brand { gap: 6px; font-size: 15px; }
   .brand img { width: 23px; height: 23px; }
@@ -734,6 +736,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .project-description { font-size: 16px; }
   .footer-inner { display: grid; padding-block: 17px; }
   .footer-links { gap: 0 17px; }
+}
+
+@media (max-width: 365px) {
+  .brand { min-width: 44px; }
+  .brand span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
