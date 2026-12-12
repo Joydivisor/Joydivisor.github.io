@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060b1b">
-  <meta name="description" content="Open-source projects by Joydivisor, including Europa Chronica, Folio, and videos on math and computing.">
+  <meta name="description" content="Explore Joydivisor’s F1 yearbook, historical atlas, reading workspace, and videos on math and computing.">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Joydivisor — Open-source projects">
-  <meta property="og:description" content="Interactive maps, reading tools, and videos about math and computing.">
+  <meta property="og:description" content="An interactive F1 yearbook, maps, reading tools, and videos about math and computing.">
   <meta property="og:url" content="https://joydivisor.github.io/">
-  <meta property="og:image" content="https://joydivisor.github.io/assets/share.jpg?v=3">
+  <meta property="og:image" content="https://joydivisor.github.io/assets/share.jpg?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Joydivisor portfolio with a luminous blue and gold ASCII field">
+  <meta property="og:image:alt" content="Joydivisor portfolio with glowing ASCII characters in a Navier–Stokes flow">
   <meta name="twitter:card" content="summary_large_image">
   <title>Joydivisor — Open-source projects</title>
   <link rel="canonical" href="https://joydivisor.github.io/">
@@ -23,9 +23,9 @@
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ibm-plex-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/geist-pixel-grid.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>document.documentElement.classList.add('m-enter')</script>
-  <script src="app.js?v=3" type="module"></script>
+  <script src="app.js?v=4" type="module"></script>
   <script src="assets/videos.js" type="module"></script>
   <script type="module" src="assets/moments/moments.js"></script>
 </head>
@@ -77,17 +77,21 @@
 
   <main id="top" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title" data-enter>
-      <canvas id="lorenz" class="field-canvas" aria-hidden="true" data-visual></canvas>
+      <canvas id="fluid" class="field-canvas" aria-hidden="true" data-visual></canvas>
       <div class="wrap hero-inner">
         <div class="hero-text">
           <div class="hero-copy">
             <h1 id="hero-title">Open-source<br><span>projects.</span></h1>
-            <p class="hero-lead">I build interactive maps and tools for reading and annotating papers.</p>
+            <p class="hero-lead">I build interactive stories, historical maps, and tools for reading papers.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#work">View projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
             </div>
           </div>
           <aside class="hero-index" aria-label="Featured projects">
+            <a href="#f1">
+              <span class="index-name">F1 2026 <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></span>
+              <span class="index-detail">Interactive yearbook</span>
+            </a>
             <a href="#europa">
               <span class="index-name">Europa Chronica <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></span>
               <span class="index-detail">Historical atlas<br>500 BCE to 2024</span>
@@ -98,7 +102,8 @@
             </a>
           </aside>
           <div class="field-controls">
-            <button id="motion-toggle" class="glass motion-toggle" type="button" aria-controls="lorenz" aria-label="Pause ASCII animation" hidden>
+            <span class="field-caption">ASCII · Navier–Stokes</span>
+            <button id="motion-toggle" class="glass motion-toggle" type="button" aria-controls="fluid" aria-label="Pause fluid simulation" hidden>
               <svg class="icon pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
               <svg class="icon play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z"/></svg>
               <span class="motion-label">Pause</span>
@@ -112,6 +117,21 @@
       <div class="wrap">
         <h2 id="work-title">Selected work</h2>
         <div class="project-list grid">
+          <article id="f1" class="card project project-feature" aria-labelledby="f1-title">
+            <div class="project-copy">
+              <p class="project-kind">F1 2026 · Interactive yearbook</p>
+              <h3 id="f1-title">The Season I Won’t Forget</h3>
+              <p class="project-description">Follow the racing line from Barcelona testing to the final lap in Abu Dhabi. Explore all 23 Grands Prix through photos, team radio, and interactive car diagrams.</p>
+              <div class="project-actions">
+                <a class="glass button" href="https://joydivisor.github.io/f1-2026/">Open yearbook <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+                <a class="text-link" href="https://github.com/Joydivisor/f1-2026" aria-label="View F1 2026 source">View source</a>
+              </div>
+            </div>
+            <a class="project-media" href="https://joydivisor.github.io/f1-2026/" aria-label="Open the 2026 F1 yearbook" data-visual>
+              <img src="assets/f1-cover.webp" width="1440" height="810" loading="lazy" decoding="async" alt="The Season I Won’t Forget, with a racing driver’s helmet in a field of blue dots">
+            </a>
+          </article>
+
           <article id="europa" class="card project" aria-labelledby="atlas-title">
             <div class="project-copy">
               <p class="project-kind">Interactive historical atlas</p>
@@ -235,7 +255,7 @@
     <div class="wrap closing-inner">
       <div class="about-inner">
         <h2 id="about-title">About</h2>
-        <p class="mo-wh__text">I’m Joydivisor. I make interactive maps, reading tools, and videos about math and computing.</p>
+        <p class="mo-wh__text">I’m Joydivisor. I make interactive stories, maps, reading tools, and videos about math and computing.</p>
         <a class="glass button" href="https://github.com/Joydivisor?tab=repositories">Browse repositories <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
       </div>
       <div class="footer-inner">

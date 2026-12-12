@@ -2,9 +2,10 @@
 
 [Visit the portfolio](https://joydivisor.github.io/) for my open-source projects.
 
+- [The Season I Won’t Forget](https://joydivisor.github.io/f1-2026/) is an interactive 2026 Formula 1 yearbook adapted from Roger Gong’s Sequence Edition. [Source code](https://github.com/Joydivisor/f1-2026).
 - [Europa Chronica](https://joydivisor.github.io/europa-chronica/?lang=en) is an interactive atlas of European history from 500 BCE to 2024. [Source code](https://github.com/Joydivisor/europa-chronica).
 - [Folio](https://getfolio.pages.dev/?lang=en) is a local-first workspace for reading, annotating, and exploring papers. [Source code](https://github.com/Joydivisor/Folio).
-- The homepage features a flowing ASCII light field. Videos are grouped into Math visualizations and Other videos and play through the official Bilibili player.
+- The homepage features a real-time ASCII visualization of the two-dimensional incompressible Navier–Stokes equations. Videos are grouped into Math visualizations and Other videos and play through the official Bilibili player.
 
 ## Local preview
 
