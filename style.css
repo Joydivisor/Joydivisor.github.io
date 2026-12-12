@@ -386,9 +386,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: linear-gradient(164deg, #0c1832 0%, #080f24 43%, #060b1b 90%);
 }
 
+.work, .video-section {
+  --heading-size: clamp(36px, 3.8vw, 59px);
+  --heading-gap: clamp(24px, 2.4vw, 32px);
+}
+
+/* Keep the work heading clear of the fixed navigation on a direct F1 link. */
+#f1 { scroll-margin-top: calc(1.02 * var(--heading-size) + var(--heading-gap)); }
+
 .work h2, .video-heading h2 {
-  margin-bottom: clamp(24px, 2.4vw, 32px);
-  font: 400 clamp(36px, 3.8vw, 59px)/1.02 var(--font-mono);
+  margin-bottom: var(--heading-gap);
+  font: 400 var(--heading-size)/1.02 var(--font-mono);
   letter-spacing: -.083em;
 }
 
